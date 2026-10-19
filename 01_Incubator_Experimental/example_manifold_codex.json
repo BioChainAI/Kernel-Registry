@@ -1,0 +1,15 @@
+{
+  "kernel_id": "example-manifold-codec-form15",
+  "form_id": 15,
+  "status": "OPEN",
+  "claim_status": "HEURISTIC",
+  "overrides_canonical_form": false,
+  "fields": [
+    {"name":"subregion_id", "lsb":0, "width":16},
+    {"name":"dictionary_code", "lsb":16, "width":16}
+  ],
+  "coder_hash": "PLACEHOLDER-codec-source-review-required",
+  "test_vectors_hash": "PLACEHOLDER-golden-vectors-required",
+  "approval_status": "incubator-only",
+  "purpose": "Example proposal illustrating immutable header enforcement; NOT production approved"
+}
