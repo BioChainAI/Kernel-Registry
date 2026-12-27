@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "spec_id": "SHDCCP-EINSTEIN-1",
+  "spec_id": "SHDCCP-EINSTEIN-2",
   "status": "proposed-reference-encoding",
   "source": "Fifteen Lemmas section 6.1 pp.24-26; Fokker-Planck Prime Sieve Release section 8.1",
   "wire_word_bytes": 8,
@@ -10,14 +10,18 @@
     {"name":"core","lsb":0,"width":32,"form_dependent":true},
     {"name":"scale","lsb":32,"width":4},
     {"name":"stream_slot","lsb":36,"width":4},
-    {"name":"form_id","lsb":40,"width":4},
-    {"name":"step_index","lsb":44,"width":4},
-    {"name":"gate","lsb":48,"width":8,"form_dependent":true},
-    {"name":"structure","lsb":56,"width":2},
-    {"name":"wheel_unit","lsb":58,"width":3},
-    {"name":"cycle_step","lsb":61,"width":3}
+    {"name":"step_index","lsb":40,"width":4},
+    {"name":"gate","lsb":44,"width":8,"form_dependent":true},
+    {"name":"structure","lsb":52,"width":2},
+    {"name":"wheel_unit","lsb":54,"width":3},
+    {"name":"cycle_step","lsb":57,"width":3},
+    {"name":"form_id","lsb":60,"width":4}
   ],
-  "top_byte_semantics": "South Halo = cycle_step:3, wheel_unit:3, structure:2. Prefilter only, not authentication.",
+  "supersedes": "SHDCCP-EINSTEIN-1",
+  "decision": "BioChainAI/SHD-CCP decisions/D1-form-id-position, option A (2026-12-12): the Form ID sits at bits 60-63",
+  "carrier_kind": {"id": 9, "name": "EINSTEIN2_TILES", "registry": "BioChainAI/SHD-CCP SHD-CCP_Kernel_Ontology/00_Ontology_Core/carrier_kinds.json"},
+  "south_halo": {"lsb": 52, "width": 8, "fields": ["structure", "wheel_unit", "cycle_step"], "note": "Prefilter only, not authentication. word >> 52 gives Form and South Halo together."},
+  "from_v1": "Form moves from bits 40-43 to 60-63; the fields above it (step_index, gate, structure, wheel_unit, cycle_step) each move down four bits; bits 0-39 do not move. In hex, the sixth digit of the v1 word moves to the front.",
   "canonical_forms": {
     "0":"smallest_three_lossy_quaternion",
     "1":"doubled_hurwitz_exact_core",
